@@ -1,15 +1,64 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Launch Radar — pre-token protocols ranked by implied value</title>
-<link rel="stylesheet" href="app.css">
-</head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Launch Radar — pre-token protocols priced by their live peers</title>
+<link rel="stylesheet" href="app.css"></head>
 <body>
-<a class="skip" href="#board">Skip to the board</a>
-<main id="board" tabindex="-1" aria-busy="true"></main>
+<header class="hero">
+  <div class="hero-in">
+    <p class="kicker">TOKEN LAUNCH RADAR · SNAPSHOT <span id="asof"></span></p>
+    <h1>Launch Radar<span class="dot">.</span></h1>
+    <p class="sub">Every protocol that records no token yet, priced the way the market already prices its live peers — with the uncertainty shown, a readiness score, and a farm plan that states its cost.</p>
+    <div class="stats" id="stats"></div>
+  </div>
+</header>
+<main>
+  <section class="card model">
+    <h2>How a launch is valued</h2>
+    <p>No token, no price — so the board borrows one. For each category, the live tokens in this same snapshot give a market-cap-to-TVL multiple; thin categories are shrunk toward the global median so three loud peers cannot hijack a price. Three capped adjustments follow from the protocol's own record: 7-day TVL growth, maturity since DefiLlama first tracked it, and reach across chains.</p>
+    <code>implied = TVL × shrunk peer multiple × growth × maturity × reach</code>
+    <p class="fine" id="modelnote"></p>
+    <div class="catgrid" id="catgrid"></div>
+  </section>
+
+  <section class="card" id="topcard">
+    <h2>Top of the board</h2>
+    <p class="fine">The ten largest implied launches. Bars are log-scaled; the pale band is the peer p25–p75 range, not a promise.</p>
+    <div id="top10"></div>
+  </section>
+
+  <section class="card planner">
+    <h2>Farm planner</h2>
+    <p class="fine">Pick a budget and a risk appetite. The planner spreads it over the highest readiness-per-dollar rows and shows the implied-launch exposure each dollar buys. Illustrative allocation, not financial advice.</p>
+    <div class="controls">
+      <label>Budget $<input id="budget" type="number" value="2500" min="50" step="50"></label>
+      <label>Risk <select id="risk"><option value="0">Conservative — watchlist only</option><option value="1" selected>Balanced — watchlist + strong early</option><option value="2">Aggressive — early rows welcome</option></select></label>
+      <label>Positions <select id="npos"><option>3</option><option selected>5</option><option>8</option></select></label>
+    </div>
+    <div id="plan"></div>
+  </section>
+
+  <section class="card" id="boardcard">
+    <div class="controls sticky">
+      <input id="q" type="search" placeholder="Search name, slug, category">
+      <select id="cat"><option value="">All categories</option></select>
+      <select id="chain"><option value="">All chains</option></select>
+      <select id="sort"><option value="rank">Sort: rank</option><option value="tvl">Sort: TVL</option><option value="readiness">Sort: readiness</option><option value="change7d">Sort: 7-day change</option><option value="ageDays">Sort: age</option></select>
+      <label class="chk"><input id="watchonly" type="checkbox"> Watchlist only</label>
+      <span id="count" class="fine"></span>
+    </div>
+    <table><thead><tr><th>#</th><th>Protocol</th><th>Chains</th><th class="r">TVL</th><th class="r">7D</th><th class="r">Age</th><th class="r">Readiness</th><th class="r">Implied value</th></tr></thead>
+    <tbody id="tbody"></tbody></table>
+    <p class="fine">Click any row for its detail view: model breakdown, peer band, and the full farm plan. Products of traded tokens (bridges, liquid staking, wrapped or versioned deployments, exchange products) are never ranked; live tokens are set aside below.</p>
+  </section>
+
+  <section class="card" id="livecard">
+    <h2>Live peers, set aside</h2>
+    <p class="fine" id="livenote"></p>
+    <div id="live"></div>
+  </section>
+  <footer><p>Implied value is this board's own claim from a sealed DefiLlama snapshot — never a prediction that a token will be issued, and never financial advice. Farming can lose money; verify every contract from official links.</p></footer>
+</main>
+<div id="drawer" hidden><div class="sheet" id="sheet"></div></div>
 <script src="../data.js"></script>
 <script src="app.js"></script>
-</body>
-</html>
+</body></html>
